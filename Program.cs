@@ -1,30 +1,24 @@
 ﻿using System;
 
-namespace Lab1_Net
+namespace Lab2_Net
 {
     class Program
     {
         static void Main(string[] args)
         {
             Console.OutputEncoding = System.Text.Encoding.UTF8;
-            Console.WriteLine("Лабораторна робота №1 | Виконав: Муха Роман");
+            Console.WriteLine("Лабораторна робота №2 | Муха Роман\n");
 
-            // Завдання 1: Обчислення виразу
-            Console.Write("Введіть число x: ");
-            double x = Convert.ToDouble(Console.ReadLine());
-            double result = Math.Pow(x, 2) + Math.Sin(x);
-            Console.WriteLine($"Результат виразу x^2 + sin(x) = {result:F2}");
+            // Створення об'єкта класу Student
+            Student student1 = new Student("Роман Муха", 20);
+            student1.DisplayInfo();
 
-            // Завдання 2: Робота з масивом
-            int[] numbers = { 5, 12, 8, 20, 3 };
-            int max = numbers[0];
-            foreach (int n in numbers)
-            {
-                if (n > max) max = n;
-            }
-            Console.WriteLine($"Максимальний елемент масиву: {max}");
+            // Створення об'єкта з некоректними даними для перевірки валідації
+            Student student2 = new Student("", -5);
+            Console.WriteLine("Об'єкт з некоректними даними:");
+            student2.DisplayInfo();
 
-            Console.WriteLine("Натисніть будь-яку клавішу для виходу...");
+            Console.WriteLine("\nНатисніть будь-яку клавішу для завершення...");
             Console.ReadKey();
         }
     }
