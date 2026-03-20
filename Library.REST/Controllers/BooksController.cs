@@ -1,24 +1,16 @@
-using Microsoft.AspNetCore.Mvc;
-// Додайте using вашого простору імен з ЛР3
-
 [ApiController]
-[Route("api/[controller]")] 
+[Route("api/[controller]")]
 public class BooksController : ControllerBase
 {
-    private readonly ICrudServiceAsync<BookModel> _service;
-
-    public BooksController(ICrudServiceAsync<BookModel> service)
-    {
-        _service = service;
-    }
-
     [HttpGet]
-    public async Task<IActionResult> GetAll() => Ok(await _service.ReadAllAsync());
+    [cite_start][AllowAnonymous] // Перегляд книг доступний усім [cite: 172, 188]
+    public async Task<IActionResult> GetAll() { /* ... */ }
 
     [HttpPost]
-    public async Task<IActionResult> Create([FromBody] BookModel model)
-    {
-        var result = await _service.CreateAsync(model);
-        return result ? CreatedAtAction(nameof(GetAll), model) : BadRequest();
-    }
+    [cite_start][Authorize(Roles = "Admin, Librarian")] // Тільки персонал може додавати книги 
+    public async Task<IActionResult> Create([FromBody] BookModel model) { /* ... */ }
+
+    [HttpDelete("{id}")]
+    [cite_start][Authorize(Roles = "Admin")] // Тільки адмін може видаляти [cite: 189]
+    public async Task<IActionResult> Delete(int id) { /* ... */ }
 }
